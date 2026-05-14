@@ -550,37 +550,6 @@ export default function Show({ course, isEnrolled, progress, averageRating, user
                         </div>
                     )}
 
-                    {/* Certifikata */}
-                    {isEnrolled && progress === 100 && (
-                        <div style={{
-                            backgroundColor: 'white',
-                            borderRadius: '16px',
-                            padding: '40px',
-                            marginTop: '32px',
-                            boxShadow: '0 4px 20px rgba(0,0,0,0.08)',
-                            textAlign: 'center',
-                            border: '3px solid #fbbf24'
-                        }}>
-                            <div style={{fontSize: '64px', marginBottom: '16px'}}>🏆</div>
-                            <h2 style={{fontSize: '28px', fontWeight: 'bold', color: '#1e293b', marginBottom: '8px'}}>
-                                Congratulations!
-                            </h2>
-                            <p style={{color: '#64748b', fontSize: '16px', marginBottom: '24px'}}>
-                                You have successfully completed <strong>{course.title}</strong>
-                            </p>
-                            <div style={{
-                                background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-                                color: 'white',
-                                padding: '20px 40px',
-                                borderRadius: '12px',
-                                display: 'inline-block'
-                            }}>
-                                <p style={{fontSize: '12px', opacity: '0.8', marginBottom: '4px'}}>CERTIFICATE OF COMPLETION</p>
-                                <p style={{fontSize: '20px', fontWeight: 'bold'}}>{course.title}</p>
-                            </div>
-                        </div>
-                    )}
-
                 </div>
             </div>
         </AuthenticatedLayout>

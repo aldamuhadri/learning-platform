@@ -13,7 +13,31 @@ Route::get('/', function () {
 });
 
 Route::get('/dashboard', function () {
-    return Inertia::render('Dashboard');
+    $enrollments = \App\Models\Enrollment::where('user_id', auth()->id())
+        ->with('course.lessons')
+        ->get();
+
+    $certificates = $enrollments->filter(function ($enrollment) {
+        $course = $enrollment->course;
+        $totalLessons = $course->lessons->count();
+        if ($totalLessons === 0) return false;
+        
+        $completedLessons = \App\Models\Progress::where('user_id', auth()->id())
+            ->whereIn('lesson_id', $course->lessons->pluck('id'))
+            ->count();
+        
+        return $completedLessons === $totalLessons;
+    })->map(function ($enrollment) {
+        return [
+            'course_id' => $enrollment->course->id,
+            'course_title' => $enrollment->course->title,
+            'completed_at' => $enrollment->updated_at->format('d/m/Y'),
+        ];
+    })->values();
+
+    return Inertia::render('Dashboard', [
+        'certificates' => $certificates,
+    ]);
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
